@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Döngü Ömrü</title>
+<meta name="description" content="Eşyalarımın kaç kullanımda biteceğini ve günde kaç kere kullandığımı yazıyorum; kaç yıl dayanacaklarını görüyorum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0709'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23ffcf3a' stroke-width='2' stroke-dasharray='22 10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Döngü <span>Ömrü</span></h1>
+    <p class="lead">Bazı eşyalar belli bir kullanım sayısında biter: ekran katlaması, batarya şarjı, tuş basışı. Ben sınırı ve günlük kullanımımı yazıyorum, kaç yıl dayanacaklarını görüyorum.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="cardHead">
+        <h2>Eşyalarım</h2>
+        <button id="bSample" type="button">Örnek koy</button>
+      </div>
+      <ul class="items" id="items"></ul>
+
+      <details class="add" id="addBox">
+        <summary>+ Eşya ekle</summary>
+        <form id="fAdd" autocomplete="off">
+          <label>Hazır örnek<select id="sPreset"></select></label>
+          <label>Adı<input id="iAd" type="text" maxlength="40" required></label>
+          <div class="two">
+            <label>Kaç kullanımda biter?<input id="iSinir" type="number" min="1" required></label>
+            <label>Birim<input id="iBirim" type="text" maxlength="20"></label>
+            <label>Günde kaç kere?<input id="iGunluk" type="number" min="0" step="0.1" required></label>
+            <label>Ne zaman aldım?<input id="iAlis" type="date"></label>
+          </div>
+          <button type="submit" class="main">Ekle</button>
+        </form>
+      </details>
+      <p class="hint">Sınır sayıları örnektir. Kendi cihazımın kutusunda ya da sitesinde yazan sayıyı kullanıyorum. Her şey sadece bu tarayıcıda duruyor.</p>
+      <div class="backup">
+        <button id="bExport" type="button">Yedeğimi indir</button>
+        <label class="fileBtn">Yedeğimi yükle <input id="iImport" type="file" accept="application/json,.json"></label>
+      </div>
+    </section>
+
+    <section class="card" id="detail">
+      <h2 id="dName">–</h2>
+      <div class="big">
+        <div><span>Kalan süre</span><b id="dLeft">–</b></div>
+        <div><span>Bitiş tahmini</span><b id="dEnd">–</b></div>
+      </div>
+      <div class="ring">
+        <div class="bar"><i id="dBar"></i></div>
+        <p id="dUsed"></p>
+      </div>
+
+      <h3>Bugünkü sayacım</h3>
+      <div class="counter">
+        <b id="cToday">0</b>
+        <div class="cbtns">
+          <button id="bPlus" type="button" class="main">+1</button>
+          <button id="bPlus10" type="button">+10</button>
+          <button id="bMinus" type="button">−1</button>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <p class="hint" id="avg"></p>
+      <button id="bUseAvg" type="button" hidden>Bu ortalamayı günlük kullanımım yap</button>
+
+      <h3>Biraz az kullansam?</h3>
+      <label class="slider"><span>Günde <output id="oLess">%25</output> daha az</span>
+        <input id="rLess" type="range" min="0" max="75" step="5" value="25">
+      </label>
+      <p id="whatIf"></p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
