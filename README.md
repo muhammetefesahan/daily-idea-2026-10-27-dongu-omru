@@ -8,7 +8,7 @@ Aklıma bu geldi: Bugün katlanabilir bir telefonun ekranının bir test makines
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben "+ Eşya ekle" ile bir eşya ekliyorum. Hazır örneklerden birini seçebiliyorum ya da kendim yazıyorum: adı, kaç kullanımda biteceği, birimi (katlama, şarj, tık…), günde kaç kere kullandığım ve ne zaman aldığım.
 3. Ben solda her eşyanın yüzde kaçının kullanıldığını ve ne kadar kaldığını görüyorum. Çubuk yeşilden kırmızıya dönüyor.
 4. Ben bir eşyaya tıklayınca sağda **kalan süreyi** ve **bitiş tahminini** görüyorum.
@@ -21,6 +21,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnekteki eşyalar, tarihler ve s
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 Ben aldığım günden bugüne kaç gün geçtiğini buldum ve günlük kullanımla çarptım. Bu benim şimdiye kadarki kullanımım. Sınırdan çıkarınca kalan kullanımı buldum. Kalanı günlük kullanıma bölünce kaç gün kaldığı çıkıyor. Bugüne ekleyince bitiş günü çıkıyor. Kullanım sınırı geçerse eşyayı "ömrü doldu" sayıyorum.
 
 "Biraz az kullansam" hesabında önce bir hata yaptım: geçmişteki kullanımı da azaltıyordum. Ama geçmişte yaptığım katlamalar değişmez. Düzelttim: şimdi sadece **bundan sonraki** günlük kullanım azalıyor. Örnekte bu yüzden sonuç 1.062 gün değil, **860 gün** çıkıyor.

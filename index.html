@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +10,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* Döngü Ömrü: stiller */
+:root{
+  --ink:#0d0709; --ink2:#1a0d10; --ink3:#24131a; --border:#3a1a1e;
+  --cream:#fff1d2; --dim:#a8958c; --red:#c8322b; --red2:#9e2420;
+  --gold:#ffcf3a; --green:#5fcf7a; --orange:#ff8a3d; --teal:#5fd7ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--cream)}
+body{font:15px/1.5 Rubik,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+
+.top h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}
+.top h1 span{color:var(--gold)}
+.lead{margin:0 0 18px;color:var(--dim);max-width:760px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{min-width:0;background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h3{margin:18px 0 8px;font-size:14px;color:var(--dim);font-weight:500}
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cardHead h2{margin:0}
+.hint{margin:8px 0;font-size:13px;color:var(--dim)}
+
+button,.fileBtn{background:var(--ink3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,.fileBtn:hover{border-color:var(--gold)}
+button.main{background:var(--red);border-color:var(--red2);font-weight:500}
+.fileBtn{display:inline-block;font-size:15px;color:var(--cream)} .fileBtn input{display:none}
+input,select{background:var(--ink);border:1px solid var(--border);border-radius:7px;padding:6px 8px;min-width:0;width:100%;outline:none;color-scheme:dark}
+input:focus,select:focus{border-color:var(--gold)}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.items li{background:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer}
+.items li.on{border-color:var(--gold)}
+.items .row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.items b{font-weight:500}
+.items small{color:var(--dim);font-size:12px}
+.items .mini{height:8px;border-radius:99px;background:var(--ink3);overflow:hidden;margin:6px 0 4px}
+.items .mini i{display:block;height:100%;border-radius:99px}
+.del{background:none;border:none;color:var(--dim);padding:0 4px}
+.del:hover{color:var(--red)}
+
+.add{margin-top:12px;border:1px dashed var(--border);border-radius:10px;padding:8px 12px}
+.add summary{cursor:pointer;color:var(--gold);font-weight:500}
+.add form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.backup{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big div{background:var(--ink);border:1px solid var(--border);border-radius:12px;padding:12px}
+.big span{display:block;font-size:12px;color:var(--dim)}
+.big b{font-size:26px;line-height:1.2;color:var(--gold)}
+.big div:last-child b{color:var(--cream);font-size:20px}
+.ring{margin-top:12px}
+.bar{height:14px;border-radius:99px;background:var(--ink3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold),var(--orange),var(--red));background-size:100vw 100%}
+.ring p{margin:6px 0 0;font-size:13px;color:var(--dim)}
+
+.counter{display:flex;align-items:center;gap:14px}
+.counter b{font-size:44px;line-height:1;min-width:80px;font-variant-numeric:tabular-nums;color:var(--teal)}
+.cbtns{display:flex;gap:8px;flex:1}
+.cbtns button{flex:1;padding:12px 0;font-size:18px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:12px;padding:6px;background:var(--ink);border:1px solid var(--border);border-radius:10px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--dim)}
+.chart .c i{display:block;width:100%;border-radius:4px 4px 0 0;background:#3b4a5c;min-height:2px}
+.chart .c.today i{background:var(--teal)}
+.chart .c span{margin-top:3px}
+
+.slider span{font-size:14px;color:var(--cream)}
+.slider output{color:var(--gold);font-weight:500}
+input[type=range]{accent-color:var(--gold);padding:0}
+#whatIf{margin:8px 0 0}
+#whatIf b{color:var(--green)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .top h1{font-size:24px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -80,6 +164,287 @@
   </main>
   <div class="toast" id="toast" role="status"></div>
 </div>
-<script type="module" src="app.mjs"></script>
+<script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Döngü Ömrü: ekrana dokunmayan hesaplar (test.mjs bunları sınar)
+// Sınır sayıları örnektir; kendi cihazımın kutusunda ya da sitesinde yazan sayıyı kullanmalıyım.
+
+const DAY = 86400000;
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+const PRESETS = [
+  { id: 'katlama', ad: 'Katlanabilir ekran', birim: 'katlama', sinir: 75000, gunluk: 60 },
+  { id: 'batarya', ad: 'Telefon bataryası (%80 sağlığa kadar)', birim: 'tam şarj', sinir: 800, gunluk: 1 },
+  { id: 'klavye', ad: 'Klavye tuşu', birim: 'basış', sinir: 50000000, gunluk: 3000 },
+  { id: 'fare', ad: 'Fare sol tuşu', birim: 'tık', sinir: 20000000, gunluk: 4000 },
+  { id: 'kol', ad: 'Oyun kolu düğmesi', birim: 'basış', sinir: 1000000, gunluk: 1500 }
+];
+
+function parseIso(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const d = new Date(t);
+  if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+  return t / DAY;
+}
+const isoOf = day => new Date(day * DAY).toISOString().slice(0, 10);
+function trDate(iso) {
+  const d = new Date(parseIso(iso) * DAY);
+  return `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+function fmtNum(n) {
+  return Math.round(n).toLocaleString('tr-TR');
+}
+
+function fmtSure(days) {
+  if (!Number.isFinite(days)) return 'sonsuza kadar';
+  if (days < 1) return 'bugün';
+  if (days < 60) return `${Math.round(days)} gün`;
+  const y = days / 365.2425;
+  if (y < 2) return `${Math.round(days / 30.44)} ay`;
+  return `${y.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} yıl`;
+}
+
+// Bir eşyanın durumu: ne kadarını kullandım, ne kadar kaldı, ne zaman biter
+function status(item, todayIso) {
+  const sinir = Number(item.sinir), gunluk = Number(item.gunluk);
+  if (!(sinir > 0)) throw new Error('Sınır sıfırdan büyük olmalı.');
+  if (!(gunluk >= 0)) throw new Error('Günlük kullanım eksi olamaz.');
+  const today = parseIso(todayIso);
+  const bought = parseIso(item.alis) ?? today;
+  const gecenGun = Math.max(0, today - bought);
+  const kullanilan = Math.min(sinir, gecenGun * gunluk + Math.max(0, Number(item.ekKullanim) || 0));
+  const kalan = sinir - kullanilan;
+  const kalanGun = gunluk > 0 ? kalan / gunluk : Infinity;
+  const toplamGun = gunluk > 0 ? sinir / gunluk : Infinity;
+  return {
+    kullanilan,
+    kalan,
+    yuzde: kullanilan / sinir * 100,
+    kalanGun,
+    toplamGun,
+    bitis: Number.isFinite(kalanGun) ? isoOf(today + Math.ceil(kalanGun)) : null,
+    bitti: kalan <= 0
+  };
+}
+
+// "Günde %x daha az kullansam" ne kadar uzar?
+function whatIf(item, todayIso, azaltYuzde) {
+  // Geçmişte kullandığım değişmez; sadece bundan sonraki günlük kullanım azalır
+  const now = status(item, todayIso);
+  const yeniGunluk = Number(item.gunluk) * (1 - azaltYuzde / 100);
+  const sonraGun = yeniGunluk > 0 ? now.kalan / yeniGunluk : Infinity;
+  return { onceGun: now.kalanGun, sonraGun, kazanc: sonraGun - now.kalanGun };
+}
+
+/* ---------- sayaç kayıtları ---------- */
+
+// kayitlar: { '2026-10-27': 54, ... }
+function addCount(kayitlar, todayIso, n = 1) {
+  const out = { ...kayitlar };
+  out[todayIso] = Math.max(0, (out[todayIso] || 0) + n);
+  return out;
+}
+
+// Bugün hariç son günlerin ortalaması (bugün henüz bitmedi)
+function dailyAverage(kayitlar, todayIso, gun = 7) {
+  const today = parseIso(todayIso);
+  const vals = [];
+  for (let i = 1; i <= gun; i++) {
+    const k = isoOf(today - i);
+    if (k in kayitlar) vals.push(kayitlar[k]);
+  }
+  if (!vals.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
+function lastDays(kayitlar, todayIso, gun = 7) {
+  const today = parseIso(todayIso);
+  return Array.from({ length: gun }, (_, i) => {
+    const k = isoOf(today - (gun - 1 - i));
+    return { tarih: k, adet: kayitlar[k] || 0, bugun: i === gun - 1 };
+  });
+}
+
+function cleanItems(list) {
+  const out = [];
+  for (const r of Array.isArray(list) ? list : []) {
+    const ad = String(r.ad || '').trim().slice(0, 40);
+    const sinir = Number(r.sinir), gunluk = Number(r.gunluk);
+    if (!ad || !(sinir > 0) || !(gunluk >= 0)) continue;
+    out.push({
+      id: String(r.id || ad).slice(0, 40),
+      ad,
+      birim: String(r.birim || 'kullanım').slice(0, 20),
+      sinir,
+      gunluk,
+      alis: parseIso(r.alis) !== null ? r.alis : '',
+      ekKullanim: Math.max(0, Number(r.ekKullanim) || 0),
+      kayitlar: r.kayitlar && typeof r.kayitlar === 'object' ? Object.fromEntries(Object.entries(r.kayitlar).filter(([k, v]) => parseIso(k) !== null && Number(v) >= 0).map(([k, v]) => [k, Math.round(Number(v))])) : {}
+    });
+  }
+  return out;
+}
+
+function exportBackup(items) { return JSON.stringify({ surum: 1, esyalar: cleanItems(items) }, null, 2); }
+function importBackup(text) {
+  let d;
+  try { d = JSON.parse(text); } catch { throw new Error('Bu dosya JSON değil.'); }
+  if (!d || !Array.isArray(d.esyalar)) throw new Error('Yedekte eşya listesi yok.');
+  return cleanItems(d.esyalar);
+}
+
+// Örnek eşyalar ve tarihler uydurmadır
+const SAMPLE = [
+  { id: 'katlama', ad: 'Katlanabilir telefonum', birim: 'katlama', sinir: 75000, gunluk: 60, alis: '2025-03-01', kayitlar: { '2026-10-24': 58, '2026-10-25': 71, '2026-10-26': 64 } },
+  { id: 'batarya', ad: 'Telefon bataryam', birim: 'tam şarj', sinir: 800, gunluk: 1.2, alis: '2025-03-01', kayitlar: {} },
+  { id: 'fare', ad: 'Oyun faremin sol tuşu', birim: 'tık', sinir: 20000000, gunluk: 6000, alis: '2024-09-15', kayitlar: {} }
+];
+
+return { PRESETS, SAMPLE, addCount, cleanItems, dailyAverage, exportBackup, fmtNum, fmtSure, importBackup, isoOf, lastDays, parseIso, status, trDate, whatIf };
+})();
+// ---- app.mjs ----
+// Döngü Ömrü: ekran ve düğmeler
+const { PRESETS, SAMPLE, status, whatIf, addCount, dailyAverage, lastDays, cleanItems, fmtNum, fmtSure, trDate, exportBackup, importBackup } = __core;
+
+const $ = id => document.getElementById(id);
+const STORE = 'dongu-omru-v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+let items = [];
+let sel = 0;
+
+function save() { try { localStorage.setItem(STORE, JSON.stringify({ items, sel })); } catch { /* gizli sekme */ } }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    if (!d) return false;
+    items = cleanItems(d.items); sel = Math.min(d.sel || 0, Math.max(0, items.length - 1));
+    return items.length > 0;
+  } catch { return false; }
+}
+
+const color = p => p < 50 ? 'var(--green)' : p < 75 ? 'var(--gold)' : p < 90 ? 'var(--orange)' : 'var(--red)';
+
+function renderList() {
+  const t = today();
+  $('items').innerHTML = items.map((it, i) => {
+    const s = status(it, t);
+    return `<li class="${i === sel ? 'on' : ''}" data-i="${i}">
+      <div class="row1"><b>${esc(it.ad)}</b><button type="button" class="del" data-del="${i}" aria-label="${esc(it.ad)} sil">✕</button></div>
+      <div class="mini"><i style="width:${Math.min(100, s.yuzde).toFixed(1)}%;background:${color(s.yuzde)}"></i></div>
+      <small>%${Math.round(s.yuzde)} kullanıldı · ${s.bitti ? 'ömrü doldu' : `kalan ${fmtSure(s.kalanGun)}`} · sınır ${fmtNum(it.sinir)} ${esc(it.birim)}</small>
+    </li>`;
+  }).join('') || '<li>Henüz eşya yok. "Örnek koy" ya da "+ Eşya ekle".</li>';
+}
+
+function renderDetail() {
+  const it = items[sel];
+  $('detail').hidden = !it;
+  if (!it) return;
+  const t = today(), s = status(it, t);
+  $('dName').textContent = it.ad;
+  $('dLeft').textContent = s.bitti ? 'Doldu' : fmtSure(s.kalanGun);
+  $('dEnd').textContent = s.bitis ? trDate(s.bitis) : '–';
+  $('dBar').style.width = `${Math.min(100, s.yuzde).toFixed(1)}%`;
+  $('dUsed').textContent = `${fmtNum(s.kullanilan)} / ${fmtNum(it.sinir)} ${it.birim} kullanıldı (%${s.yuzde.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}). Hiç kullanılmamış hali ${fmtSure(s.toplamGun)} dayanır.`;
+
+  const days = lastDays(it.kayitlar, t, 7);
+  $('cToday').textContent = fmtNum(days.at(-1).adet);
+  const max = Math.max(1, ...days.map(d => d.adet));
+  $('chart').innerHTML = days.map(d => `<div class="c${d.bugun ? ' today' : ''}" title="${trDate(d.tarih)}: ${d.adet}">
+    <i style="height:${(d.adet / max * 70).toFixed(1)}px"></i><span>${d.bugun ? 'bugün' : d.tarih.slice(8)}</span></div>`).join('');
+  const avg = dailyAverage(it.kayitlar, t, 7);
+  $('avg').textContent = avg === null
+    ? `Her ${it.birim} yaptığımda +1'e basıyorum. Yarından itibaren son 7 günün ortalamasını görürüm.`
+    : `Son 7 günde ortalama günde ${avg.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} ${it.birim} yaptım. Yazdığım değer: ${it.gunluk.toLocaleString('tr-TR')}.`;
+  $('bUseAvg').hidden = avg === null || Math.abs(avg - it.gunluk) < 0.05;
+
+  const pct = +$('rLess').value;
+  $('oLess').textContent = `%${pct}`;
+  const w = whatIf(it, t, pct);
+  $('whatIf').innerHTML = pct === 0 ? 'Kaydırıcıyı oynatırsam ne kadar uzayacağını görürüm.'
+    : !Number.isFinite(w.sonraGun) ? 'O zaman hiç bitmez.'
+    : `Kalan süre ${fmtSure(w.onceGun)} yerine <b>${fmtSure(w.sonraGun)}</b> olur. Yani <b>${fmtSure(w.kazanc)}</b> daha uzun dayanır.`;
+}
+
+function renderAll() { renderList(); renderDetail(); save(); }
+
+/* ---------- olaylar ---------- */
+$('items').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]');
+  if (d) {
+    const it = items[+d.dataset.del];
+    if (!confirm(`${it.ad} silinsin mi?`)) return;
+    items.splice(+d.dataset.del, 1); sel = Math.max(0, Math.min(sel, items.length - 1)); renderAll(); return;
+  }
+  const li = e.target.closest('li[data-i]'); if (!li) return;
+  sel = +li.dataset.i; renderAll();
+});
+
+function count(n) {
+  const it = items[sel]; if (!it) return;
+  it.kayitlar = addCount(it.kayitlar, today(), n);
+  renderDetail(); save();
+}
+$('bPlus').onclick = () => count(1);
+$('bPlus10').onclick = () => count(10);
+$('bMinus').onclick = () => count(-1);
+$('bUseAvg').onclick = () => {
+  const it = items[sel], avg = dailyAverage(it.kayitlar, today(), 7);
+  if (avg === null) return;
+  it.gunluk = Math.round(avg * 10) / 10; renderAll(); toast('Günlük kullanım güncellendi');
+};
+$('rLess').oninput = renderDetail;
+
+$('sPreset').innerHTML = '<option value="">Kendim yazacağım</option>' + PRESETS.map(p => `<option value="${p.id}">${p.ad}</option>`).join('');
+$('sPreset').onchange = e => {
+  const p = PRESETS.find(x => x.id === e.target.value); if (!p) return;
+  $('iAd').value = p.ad; $('iSinir').value = p.sinir; $('iBirim').value = p.birim; $('iGunluk').value = p.gunluk;
+};
+$('fAdd').addEventListener('submit', e => {
+  e.preventDefault();
+  const yeni = cleanItems([{ id: 'e' + Date.now(), ad: $('iAd').value, sinir: $('iSinir').value, birim: $('iBirim').value || 'kullanım', gunluk: $('iGunluk').value, alis: $('iAlis').value }]);
+  if (!yeni.length) { toast('Ad, sınır ve günlük kullanım gerekli'); return; }
+  items.push(yeni[0]); sel = items.length - 1;
+  $('fAdd').reset(); $('addBox').open = false;
+  renderAll(); toast(`${yeni[0].ad} eklendi`);
+});
+
+$('bSample').onclick = () => {
+  if (items.length && !confirm('Örnek, şu anki listemin yerine geçsin mi?')) return;
+  items = cleanItems(SAMPLE); sel = 0; renderAll(); toast('Örnek kondu (değerler uydurma)');
+};
+$('bExport').onclick = () => {
+  const blob = new Blob([exportBackup(items)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'dongu-omru-yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('iImport').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = importBackup(await f.text());
+    if (items.length && !confirm('Yedek, şu anki listemin yerine geçsin mi?')) return;
+    items = d; sel = 0; renderAll(); toast('Yedek yüklendi');
+  } catch (err) { toast(err.message); }
+  e.target.value = '';
+});
+
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+if (!load()) items = cleanItems(SAMPLE);
+renderAll();
+</script>
 </body>
 </html>
